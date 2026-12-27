@@ -47,7 +47,12 @@ epic/runs/holdouts.json       # held-out contigs from code/pick_holdout.py
 2. Build and validate a submission: `bash scripts/final_full.sh <assembly> <tag> <run1> <run2> ...` (set `MS_EXTRA="--ood-thresh 12 --ood-dilate 1000"` for the broken-output suppression).
 
 ## Model weights
-Weights are not committed (hundreds of MB per species). The final ensembles (59 checkpoints, 2.6 GB) are hosted on Hugging Face (https://huggingface.co/vikmonster1/epic-initiationnet-models), one folder per species with a `MANIFEST.md` listing the member checkpoints; each `ckpt.pt` loads directly into `code/scan.py`.
+Weights are not committed to GitHub (2.6 GB in total). The final ensembles (59 checkpoints) are hosted on Hugging Face: https://huggingface.co/vikmonster1/epic-initiationnet-models, one folder per species with a `MANIFEST.txt` listing the member checkpoints (each file is one ensemble member and loads directly into `code/scan.py`).
+```
+pip install huggingface_hub
+hf download vikmonster1/epic-initiationnet-models --local-dir weights
+python code/scan.py --fasta genome.fa.gz --models weights/moth_ilPloInte3.2/*.pt --out scores --levels
+```
 
 ## Data policy and third-party material
 - Training used only the challenge data. No external annotation, RNA-seq, conservation tracks or pretrained genomic models went into any submitted file.
