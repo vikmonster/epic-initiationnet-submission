@@ -1,0 +1,13 @@
+name: epic-initiationnet
+channels: [conda-forge, pytorch]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - pyarrow
+  - pip
+  - pip:
+      - torch>=2.5
+      - modisco-lite   # only for the optional motif-analysis tools

@@ -1,0 +1,7 @@
+torch>=2.5
+numpy
+pandas
+scipy
+scikit-learn
+pyarrow
+modisco-lite  # optional, tools/ only

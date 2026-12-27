@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pt
+*.pth
+*.safetensors
+*.npy
+*.npz
+*.gz
+*.fa
+*.fasta
+*.tsv
+*.bed
+*.log
+epic/
+runs/
+results/
